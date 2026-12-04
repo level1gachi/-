@@ -120,7 +120,7 @@ th{background:#0f1f45;color:var(--g)}
 <p>当サイトの情報は情報提供を目的としたもので、特定の金融商品の購入を勧めるものではありません。投資の判断はご自身の責任でお願いします。</p><p>© Level1の凄腕</p></div></footer>
 <script>
 // ===== 設定（公開前に編集） =====
-const CONFIG={email:""};
+const CONFIG={email:"",siteUrl:"",ogImage:""};
 // ===== カテゴリー [名前, 説明, 色相] =====
 const C={ai:["AI・テクノロジー","生成AI・ロボティクス・半導体など、技術の変化を読み解く。",210],biz:["企業・市場分析","企業の動きと成長市場を、事実と考察を分けて整理する。",225],money:["お金・投資","成長テーマとリスクを両面から。特定銘柄は勧めない。",200],side:["ビジネス・収益機会","AI時代の仕事・副業・小さな事業のヒント。",190],sec:["セキュリティ・リスク","AI時代の詐欺・情報漏えい・対策。",0]};
 const CAS="https://www.cas.go.jp/jp/seisaku/gx_jikkou_kaigi/index.html";
@@ -186,7 +186,7 @@ body:[
 ["p","AIの競争は、チャット画面の外側でも始まっている。"],
 ["p","あなたの仕事の中で、AIに任せられそうな作業は何だろうか？"]],
 sl:"出典・参考情報",
-src:[{t:"KDDI「KDDI Open Innovation Fund V、カサナレに出資」（2026年12月3日）",u:""},
+src:[{t:"KDDI「KDDI Open Innovation Fund V、カサナレに出資」（2026年12月3日）",u:"https://www.kddi.com/open-innovation-program/news/2026/1203/"},
 {t:"カサナレ「AIエージェントを7月より全てのau/UQ mobile取扱店に導入」（2026年7月14日）",u:"https://prtimes.jp/main/html/rd/p/000000112.000114769.html"},
 {t:"【編集部追記】カサナレ「グローバルブレインとKDDIを引受先にシリーズAラウンドのファーストクローズにて資金調達を実施」（2026年12月3日）",u:"https://prtimes.jp/main/html/rd/p/000000117.000114769.html"}],
 dis:"※本記事は企業発表に基づく情報整理と編集部の考察です。将来の市場成長や投資成果を保証するものではありません。",
@@ -252,7 +252,7 @@ body:[
 sl:"出典・参考情報",
 src:[{t:"内閣官房GX実行推進室「電力インフラ確保加速化パッケージ」（2026年12月2日）",u:CAS},
 {t:"第18回GX実行会議",u:CAS},
-{t:"Reuters「Japan to steer data centres to power-rich sites to meet rising demand」（2026年12月2日）",u:""}],
+{t:"Reuters「Japan to steer data centres to power-rich sites to meet rising demand」（2026年12月2日）",u:"https://www.reuters.com/business/energy/japan-steer-data-centres-power-rich-sites-meet-rising-demand-2026-12-02/"}],
 dis:"※本記事は政策資料と報道に基づく情報整理および編集部の考察です。特定企業の株式購入を推奨するものではありません。政策の実行や企業業績、株価の上昇を保証するものではありません。",
 rel:["kddi-ai-agent","ai-first-five-tasks"]},
 {id:"ai-first-five-tasks",c:"side",d:"2026-12-04",u:"2026-12-04",
@@ -363,7 +363,7 @@ const b=p.body.map(([k,v])=>k=="h"?`<h2>${v}</h2>`:k=="s"?`<h3>${v}</h3>`:k=="l"
 return `<div class="w"><article class="art"><div class="crumb"><a href="#home">トップ</a> / <a href="#${p.c=="biz"?"analysis":"cat-"+p.c}">${C[p.c][0]}</a></div><h1>${p.t}</h1><span class="tag">${C[p.c][0]}</span><time>公開日：${p.d}</time>${p.u?` <time>更新日：${p.u}</time>`:""}<div class="lead"><b>記事の要点</b><br>${p.s}</div><div class="th card" style="--h:${C[p.c][2]};margin:16px 0"></div>${b}${(p.svc||[]).map(svcBox).join("")}<div class="src"><b>${p.sl}</b><ul>${p.src.map(x=>`<li>${x.u?`<a href="${x.u}" target="_blank" rel="noopener noreferrer">${x.t}</a>`:x.t}</li>`).join("")}</ul></div><div class="src dis"><b>免責事項</b><br>${p.dis}</div>${r.length?sec("関連記事",`<div class="grid">${r.map(card).join("")}</div>`):""}</article></div>`}
 const DEF={t:document.title,d:document.querySelector('meta[name=description]').content};
 function sm(k,v,val){let m=document.querySelector(`meta[${k}="${v}"]`);if(!m){m=document.createElement("meta");m.setAttribute(k,v);document.head.appendChild(m)}m.setAttribute("content",val)}
-function setMeta(p){const t=p?p.seo:document.title,d=p?p.desc:DEF.d;document.title=t;sm("name","description",d);sm("property","og:title",t);sm("property","og:description",d);sm("property","og:type",p?"article":"website");sm("property","og:url",location.href);sm("name","twitter:title",t);sm("name","twitter:description",d);if(p){sm("property","article:published_time",p.d);sm("property","article:modified_time",p.u||p.d)}}
+function setMeta(p){const t=p?p.seo:document.title,d=p?p.desc:DEF.d;document.title=t;sm("name","description",d);sm("property","og:title",t);sm("property","og:description",d);sm("property","og:type",p?"article":"website");sm("property","og:url",location.href);sm("name","twitter:title",t);sm("name","twitter:description",d);sm("name","twitter:card",CONFIG.ogImage?"summary_large_image":"summary");if(CONFIG.siteUrl){const cu=CONFIG.siteUrl.replace(/\/$/,"")+(p?"/articles/"+p.id+"/":"/");let l=document.querySelector("link[rel=canonical]");if(!l){l=document.createElement("link");l.rel="canonical";document.head.appendChild(l)}l.href=cu;sm("property","og:url",cu)}if(CONFIG.ogImage){sm("property","og:image",CONFIG.ogImage);sm("name","twitter:image",CONFIG.ogImage)}if(p){sm("property","article:published_time",p.d);sm("property","article:modified_time",p.u||p.d)}}
 const PG={
 about:["サイトについて",`<p>Level1の凄腕は、AI・最新テクノロジー・企業動向・お金・新しいビジネスを、独自の視点で読み解く情報メディアです。ニュースそのものではなく、その先にある変化と可能性を伝えます。</p><h2>編集方針</h2><ul><li>公式発表・決算資料・官公庁資料などの一次情報を優先します。</li><li>事実と編集部の考察を分けて書きます。</li><li>目標・計画・協議段階の情報を、決定事項のように扱いません。</li><li>将来予測には不確実性があることを明記します。</li><li>投資情報ではリスクや反対材料も伝えます。</li><li>誤りがあれば速やかに訂正します。</li></ul><h2>運営者情報</h2><p>運営者名：（公開前に設定してください）</p>`],
 contact:["お問い合わせ","<p>ご意見・ご連絡・訂正のご指摘は、下記のメールからお願いします。</p>"],
