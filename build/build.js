@@ -1,0 +1,43 @@
+// 使い方: node build/build.js && python3 build/og.py  → public/ を生成
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const BASE='https://worker.level1gachi.workers.dev';
+const R=p=>path.join(__dirname,p),OUT=path.join(__dirname,'..','public');
+const src=fs.readFileSync(R('source.html'),'utf8');
+const css=src.match(/<style>([\s\S]*?)<\/style>/)[1];
+const siteDesc=src.match(/<meta name="description" content="([^"]*)"/)[1];
+let js=src.match(/<script>([\s\S]*?)<\/script>/)[1];js=js.slice(0,js.indexOf('// ===== ルーター'));
+const el=()=>({classList:{toggle(){}},setAttribute(){},content:"",set innerHTML(v){},set onclick(v){}});
+const A=vm.runInNewContext(js+';({home,articles,categories,cat,analysis,services,post,page,POSTS,C,PG,P})',{document:{title:'',querySelector:()=>el(),createElement:el,head:{appendChild(){}}},window:{},location:{}});
+const body=src.match(/<body>([\s\S]*?)<main id="app">/)[1],foot=src.match(/<footer>[\s\S]*?<\/footer>/)[0];
+const M={home:'/',articles:'/articles/',categories:'/categories/',analysis:'/analysis/',services:'/services/',about:'/about/',contact:'/contact/',privacy:'/privacy/',disclosure:'/disclosure/'};
+Object.keys(A.C).forEach(k=>{if(k!='biz')M['cat-'+k]='/category/'+k+'/'});
+A.POSTS.forEach(p=>M[p.id]='/articles/'+p.id+'/');
+const fix=h=>h.replace(/href="#([^"]*)"/g,(m,x)=>M[x]?`href="${M[x]}"`:m);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const S='｜Level1の凄腕';
+const pages=[],add=(r,html,t,d,o={})=>pages.push({r,html,t,d,...o});
+add('home',A.home(),'Level1の凄腕｜ニュースの先に、次の可能性を。',siteDesc);
+add('articles',A.articles(),'最新記事'+S,'Level1の凄腕の最新記事一覧。AI・テクノロジー、企業・市場分析、お金・投資、ビジネス・収益機会の記事を掲載。');
+add('categories',A.categories(),'カテゴリー一覧'+S,'Level1の凄腕のカテゴリー一覧。AI・テクノロジー、企業・市場分析、お金・投資、ビジネス・収益機会、セキュリティ・リスク。');
+add('analysis',A.analysis(),'企業・市場分析'+S,'ニュースをきっかけに見つかった成長市場や企業を、成長性・株価の水準・リスクの視点で整理する、企業・市場分析の記事一覧。');
+add('services',A.services(),'おすすめサービス・比較'+S,'AIサービスを比較するときの観点と掲載方針。現在、掲載中の提携サービスはありません。');
+const pd={about:'Level1の凄腕の編集方針、投資関連の記事の方針、運営者情報。',contact:'Level1の凄腕へのお問い合わせ方法。公式XまたはInstagramのDMから受け付けています。',privacy:'Level1の凄腕のプライバシーポリシー。取得する情報、利用目的、第三者提供、アクセス解析の利用状況などを掲載。',disclosure:'Level1の凄腕の広告・アフィリエイト表記。現在、広告案件は掲載していません。'};
+for(const k of Object.keys(pd))add(k,A.page(k),A.PG[k][0]+S,pd[k]);
+for(const k of Object.keys(A.C))if(k!='biz'){const n=A.POSTS.some(p=>p.c==k||p.c2==k);add('cat-'+k,A.cat(k),A.C[k][0]+S,A.C[k][1],{noindex:!n})}
+A.POSTS.forEach(p=>add(p.id,A.post(p),p.seo,p.desc,{post:p}));
+const toggle='<script>document.getElementById("bg").onclick=function(){var o=document.getElementById("nv").classList.toggle("open");this.setAttribute("aria-expanded",o)}</script>';
+const legacy='<script>(function(){var m='+JSON.stringify(Object.fromEntries(Object.entries(M).filter(e=>e[0]!='home')))+',h=location.hash.slice(1);if(m[h])location.replace(m[h])})()</script>';
+const fav='<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ctext y=\'.9em\' font-size=\'90\'%3E👁️%3C/text%3E%3C/svg%3E">';
+function render(p){const url=p.r?BASE+M[p.r]:'',img=BASE+'/og/'+(p.post?p.post.id:'default')+'.png';
+const homeLd=p.r=='home'?`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebSite",name:"Level1の凄腕",url:BASE+"/",description:siteDesc,inLanguage:"ja",publisher:{"@id":BASE+"/#organization"}},{"@type":"Organization","@id":BASE+"/#organization",name:"Level1の凄腕",url:BASE+"/"}]})}</script>`:'';
+const ld=homeLd+(p.post?`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:p.post.t,description:p.d,image:[img],datePublished:p.post.d,dateModified:p.post.u||p.post.d,inLanguage:"ja",author:{"@type":"Organization",name:"Level1の凄腕 編集部"},publisher:{"@type":"Organization",name:"Level1の凄腕"},mainEntityOfPage:url})}</script>`:'');
+const m=(k,v,c)=>`<meta ${k}="${v}" content="${esc(c)}">`;
+return `<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${esc(p.t)}</title>${m('name','description',p.d)}${p.noindex?'<meta name="robots" content="noindex,follow">':''}${url?`<link rel="canonical" href="${url}">`:''}${m('property','og:type',p.post?'article':'website')}${m('property','og:site_name','Level1の凄腕')}${m('property','og:locale','ja_JP')}${m('property','og:title',p.t)}${m('property','og:description',p.d)}${url?m('property','og:url',url):''}${m('property','og:image',img)}${m('property','og:image:width','1200')}${m('property','og:image:height','630')}${m('property','og:image:alt',p.t)}${m('name','twitter:card','summary_large_image')}${m('name','twitter:title',p.t)}${m('name','twitter:description',p.d)}${m('name','twitter:image',img)}${p.post?m('property','article:published_time',p.post.d)+m('property','article:modified_time',p.post.u||p.post.d):''}${m('name','theme-color','#05070d')}${m('name','color-scheme','dark')}${fav}<style>${css}</style>${ld}</head><body>${fix(body)}<main id="app">${fix(p.html)}</main>${fix(foot)}${toggle}${p.r=='home'?legacy:''}</body></html>`}
+const write=(f,s)=>{const q=path.join(OUT,f);fs.mkdirSync(path.dirname(q),{recursive:true});fs.writeFileSync(q,s)};
+for(const p of pages)write(M[p.r].slice(1)+'index.html',render(p));
+write('404.html',render({r:'',html:'<div class="w"><div class="pg"><h1>ページが見つかりません</h1><p>お探しのページは移動または削除された可能性があります。</p><p><a href="/" style="color:var(--g);text-decoration:underline">トップページへ戻る</a></p></div></div>',t:'ページが見つかりません'+S,d:'お探しのページは見つかりませんでした。',noindex:true}));
+const sm=pages.filter(p=>!p.noindex).map(p=>`<url><loc>${BASE}${M[p.r]}</loc>${p.post?`<lastmod>${p.post.u||p.post.d}</lastmod>`:''}</url>`).join('');
+write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sm}</urlset>\n`);
+write('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+fs.writeFileSync(R('meta.json'),JSON.stringify([{id:'default',t:'ニュースの先に、次の可能性を。',c:'AI・テクノロジー・企業・お金'},...A.POSTS.map(p=>({id:p.id,t:p.t,c:A.C[p.c][0]}))]));
+console.log(pages.length+1,'pages');
