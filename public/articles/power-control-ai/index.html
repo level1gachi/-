@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="google-site-verification" content="ZcESGa23sFBflQTwH45c-fLMtwtZU7nkNgS_YIqkjf4"><title>電力制御AIとは：NTTドコモビジネスとEmerald AIの覚書を読む｜Level1の凄腕</title><meta name="description" content="NTTドコモビジネスと米Emerald AIが、AIデータセンターの電力利用最適化に向けた覚書を締結。電力需給に合わせてAI処理のタイミングや拠点を調整する「電力制御AI」の仕組み、海外実証の結果、関連6分野の企業動向と監視ポイントを解説。"><link rel="canonical" href="https://worker.level1gachi.workers.dev/articles/power-control-ai/"><meta property="og:type" content="article"><meta property="og:site_name" content="Level1の凄腕"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="電力制御AIとは：NTTドコモビジネスとEmerald AIの覚書を読む｜Level1の凄腕"><meta property="og:description" content="NTTドコモビジネスと米Emerald AIが、AIデータセンターの電力利用最適化に向けた覚書を締結。電力需給に合わせてAI処理のタイミングや拠点を調整する「電力制御AI」の仕組み、海外実証の結果、関連6分野の企業動向と監視ポイントを解説。"><meta property="og:url" content="https://worker.level1gachi.workers.dev/articles/power-control-ai/"><meta property="og:image" content="https://worker.level1gachi.workers.dev/og/power-control-ai.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="電力制御AIとは：NTTドコモビジネスとEmerald AIの覚書を読む｜Level1の凄腕"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="電力制御AIとは：NTTドコモビジネスとEmerald AIの覚書を読む｜Level1の凄腕"><meta name="twitter:description" content="NTTドコモビジネスと米Emerald AIが、AIデータセンターの電力利用最適化に向けた覚書を締結。電力需給に合わせてAI処理のタイミングや拠点を調整する「電力制御AI」の仕組み、海外実証の結果、関連6分野の企業動向と監視ポイントを解説。"><meta name="twitter:image" content="https://worker.level1gachi.workers.dev/og/power-control-ai.png"><meta property="article:published_time" content="2026-12-10"><meta property="article:modified_time" content="2026-12-10"><meta name="theme-color" content="#05070d"><meta name="color-scheme" content="dark"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👁️%3C/text%3E%3C/svg%3E"><style>
+:root{--bg:#05070d;--navy:#0a1226;--card:#0d1730;--line:#1b2a4a;--tx:#e8eefc;--mu:#93a3c6;--b:#2f8bff;--g:#6cc3ff;--r:#ff7b7b;--y:#ffd37a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(5,7,13,.92);z-index:10}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(5,7,13,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo svg{width:32px;height:36px}
+#bg{background:none;border:1px solid var(--line);color:var(--tx);border-radius:8px;width:42px;height:38px;font-size:18px}
+nav{display:none;padding-bottom:10px}
+nav.open{display:block}
+nav a{display:block;padding:10px 4px;border-top:1px solid var(--line);color:var(--mu)}
+nav a:hover{color:var(--g)}
+@media(min-width:900px){#bg{display:none}nav,nav.open{display:flex;gap:18px;padding:0}nav a{border:0;padding:0;font-size:14px}}
+h1,h2,h3{line-height:1.45;margin:0}
+h1{font-size:clamp(28px,7.4vw,48px);letter-spacing:.02em}
+h2.sec{font-size:22px;margin:44px 0 16px;padding-left:12px;border-left:3px solid var(--b)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,rgba(47,139,255,.22),transparent 60%),linear-gradient(180deg,#0a1226,var(--bg))}
+.hero .w{position:relative;padding-top:40px;padding-bottom:36px}
+.hero p{color:var(--mu);max-width:560px}
+.hero h1,.kick{padding-right:92px}
+.kick{color:var(--g);font-size:13px;margin:0 0 8px}
+.hm{position:absolute;right:14px;top:34px;width:84px;height:98px;filter:drop-shadow(0 0 18px rgba(47,139,255,.55))}
+@media(min-width:760px){.hm{width:220px;height:257px;top:50%;transform:translateY(-50%);right:24px}.hero h1,.kick{padding-right:260px}.hero .w{padding-top:70px;padding-bottom:70px}}
+.btn{display:inline-block;background:linear-gradient(135deg,#2f8bff,#1a5fd0);color:#fff;padding:11px 22px;border-radius:99px;font-weight:700;margin:6px 8px 0 0;border:0;font-size:15px}
+.btn.ghost{background:none;border:1px solid var(--b);color:var(--g)}
+.btn.off{background:#18223f;color:var(--mu);pointer-events:none}
+.note{margin:18px 0 0;padding:10px 14px;border:1px dashed #6b5420;color:var(--y);border-radius:10px;font-size:13px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:940px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+a.card:hover{border-color:var(--b)}
+.th{aspect-ratio:16/9;position:relative;background:radial-gradient(circle at 72% 28%,hsl(var(--h) 90% 55%/.5),transparent 55%),linear-gradient(135deg,#070c1a,#10224a)}
+.th::after{content:"LEVEL1";position:absolute;left:14px;bottom:10px;font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.35)}
+.cb{padding:14px 16px 16px}
+.cb h3{font-size:17px;margin:8px 0 6px}
+.cb p{margin:0 0 6px;color:var(--mu);font-size:14px;line-height:1.7}
+time,.cnt{font-size:12px;color:var(--mu)}
+.tag{display:inline-block;font-size:12px;color:var(--g);border:1px solid #1d4a85;border-radius:99px;padding:0 10px;margin-right:6px}
+.tag.s{color:var(--y);border-color:#6b5420}
+.tag.r{color:var(--r);border-color:#7a2e2e}
+.pad{padding:16px}
+.pad h3{font-size:17px;margin-bottom:6px}
+.pad p,.pad li{color:var(--mu);font-size:14px;margin:4px 0}
+ul{padding-left:20px}
+.art{max-width:720px;margin:0 auto;padding-top:26px}
+.art h1{font-size:clamp(24px,6vw,34px);margin:10px 0}
+.art h2{font-size:20px;margin:34px 0 8px;padding-left:12px;border-left:3px solid var(--b)}
+.art p{line-height:2;margin:0 0 12px}
+.crumb{font-size:13px;color:var(--mu)}
+.src{font-size:13px;color:var(--mu);border-top:1px solid var(--line);margin-top:34px;padding-top:12px}
+.svc{border:1px solid var(--b);border-radius:14px;padding:16px;margin:28px 0;background:linear-gradient(180deg,#0c1a3a,var(--card));box-shadow:0 0 28px rgba(47,139,255,.14)}
+.svc h3{font-size:18px;margin:6px 0}
+.svc dl{display:grid;grid-template-columns:5em 1fr;gap:4px 10px;font-size:14px;margin:10px 0}
+.svc dt{color:var(--mu)}.svc dd{margin:0}
+.pc{display:grid;gap:10px;font-size:14px}
+@media(min-width:560px){.pc{grid-template-columns:1fr 1fr}}
+.pc div{background:#08112a;border-radius:10px;padding:10px 14px}
+.pc b{display:block;margin-bottom:2px}
+.ok b{color:var(--g)}.ng b{color:var(--r)}
+.pc ul{margin:0}
+.pg{max-width:720px;margin:0 auto;padding-top:30px}
+.pg h1{font-size:28px;margin-bottom:16px}
+.pg h2{font-size:18px;margin:26px 0 6px}
+.pg p,.pg li{color:#c5d0ea}
+footer{margin-top:60px;border-top:1px solid var(--line);background:var(--navy);padding:28px 0 36px;font-size:13px;color:var(--mu)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 0 14px}
+footer nav a{display:inline;border:0;padding:0}
+main{min-height:60vh;padding-bottom:10px}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}}
+.art h3{font-size:17px;margin:22px 0 4px;color:var(--g)}
+.art ul{margin:0 0 14px;line-height:1.9}
+.art li{margin:2px 0}
+.lead{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--g);background:#08112a;border-radius:0 10px 10px 0;font-size:15px;line-height:1.8}
+.art time{margin-left:8px}
+.tw{overflow-x:auto;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:300px;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;line-height:1.6}
+th{background:#0f1f45;color:var(--g)}
+.src ul{margin:6px 0 0;padding-left:18px}
+.src a{color:var(--g);text-decoration:underline;word-break:break-all}
+.src.dis{border-top:0;margin-top:14px;padding-top:0}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AIデータセンターの電力不足を救うのは「電力制御AI」か？ NTTドコモビジネスとEmerald AIの新戦略","description":"NTTドコモビジネスと米Emerald AIが、AIデータセンターの電力利用最適化に向けた覚書を締結。電力需給に合わせてAI処理のタイミングや拠点を調整する「電力制御AI」の仕組み、海外実証の結果、関連6分野の企業動向と監視ポイントを解説。","image":["https://worker.level1gachi.workers.dev/og/power-control-ai.png"],"datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"ja","author":{"@type":"Organization","name":"Level1の凄腕 編集部"},"publisher":{"@type":"Organization","name":"Level1の凄腕"},"mainEntityOfPage":"https://worker.level1gachi.workers.dev/articles/power-control-ai/"}</script></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="ch" viewBox="0 0 120 140">
+<path d="M60 6C30 6 14 32 14 62c0 20 6 34 10 46l-12 26h96l-12-26c4-12 10-26 10-46C106 32 90 6 60 6Z" fill="#0b1530" stroke="#2a62b8" stroke-width="2"/>
+<path d="M60 28c-19 0-31 14-31 33 0 15 9 27 31 27s31-12 31-27c0-19-12-33-31-33Z" fill="#02040a"/>
+<path d="M31 68c7 15 17 21 29 21s22-6 29-21c-9 6-19 8-29 8s-20-2-29-8Z" fill="#0a1224" stroke="#16305f"/>
+<g filter="url(#gl)" fill="#7fd0ff"><path d="M38 55l17 4-2 8-16-4Z"/><path d="M82 55l-17 4 2 8 16-4Z"/></g>
+</symbol></defs></svg>
+<header><div class="w"><div class="hd">
+<a class="logo" href="/"><svg role="img" aria-label="Level1の凄腕"><use href="#ch"/></svg>Level1の凄腕</a>
+<button id="bg" aria-label="メニュー" aria-expanded="false" aria-controls="nv">☰</button></div>
+<nav id="nv"><a href="/">トップ</a><a href="/articles/">最新ニュース</a><a href="/category/ai/">AI・テクノロジー</a><a href="/analysis/">企業・市場分析</a><a href="/category/money/">お金・投資</a><a href="/category/side/">ビジネス・収益機会</a><a href="/services/">おすすめサービス</a></nav></div></header>
+<main id="app"><div class="w"><article class="art"><div class="crumb"><a href="/">トップ</a> / <a href="/analysis/">企業・市場分析</a></div><h1>AIデータセンターの電力不足を救うのは「電力制御AI」か？ NTTドコモビジネスとEmerald AIの新戦略</h1><span class="tag">企業・市場分析</span><time datetime="2026-12-10">公開日：2026-12-10</time> <time datetime="2026-12-10">更新日：2026-12-10</time><div class="lead"><b>記事の要点</b><br>発電設備を増やすだけでなく、AIの計算処理そのものを電力需給に合わせて調整する。NTTドコモビジネスとEmerald AIの覚書から、その可能性と課題を整理する。</div><div class="th card" style="--h:225;margin:16px 0"></div><h2>AIデータセンターの電力問題は「足りない」だけではない</h2><p>前回の記事では、政府が日本成長戦略実行計画の原案に、AIデータセンター容量を2035年度までに20GW超整備・確保し、電力インフラを30GW程度確保する目標を盛り込んだことを整理した。現在の国内データセンター容量は3〜4GWとされるので、目標の規模感が分かる。</p><p>ただ、電力の問題は「発電所を増やせば解決する」という単純な話ではない。データセンターの新設や増設では、大規模な電力容量の確保や電力系統への接続に時間がかかる場合がある。発電設備や送電網の整備には年単位の時間がかかる一方で、AIの計算需要は足元で急速に増えている。この時間差こそが、いまのボトルネックだ。</p><p>そこで出てきたのが、発想を逆転させるアプローチだ。電力に合わせてAIの計算処理そのものを調整する。いわば「電力制御AI」とも呼べる技術である。</p><h2>NTTドコモビジネスとEmerald AIが覚書を締結</h2><p>2026年12月8日、米Emerald AIとNTTドコモビジネスは、AI時代のデータセンターにおける電力利用の最適化と、AI計算資源の効率的な活用に向けた検討に関する覚書（MOU）を締結したと発表した。NTTドコモ・ベンチャーズが両社の連携を支援し、同社はEmerald AIへの出資も行っている。</p><p>まず押さえておきたいのは、これは商用サービスの開始発表ではなく、技術の日本市場への適用可能性を検討するための覚書だという点だ。実証の実施時期や対象データセンター、性能目標などは発表されていない。</p><p>Emerald AIは、AIデータセンターを電力系統にとって柔軟なリソースとして活用するためのソフトウェアを開発する米国企業だ。同社のプラットフォーム「Emerald Conductor」は、AIの計算処理とデータセンター内のエネルギー設備を統合的に制御し、重要なAI処理のサービス品質を維持しながら、電力系統の状況に応じて消費電力を動的に調整すると説明されている。</p><p>同社は、こうした柔軟性によってデータセンターの系統接続を迅速化し、米国の既存電力系統でAI向けに最大100GWの容量を活用可能にすることを目指すとしている。これは同社の目標・主張であり、日本市場で同規模の効果が見込めるという発表ではない。</p><p>一方のNTTドコモビジネスは、データ処理（ビット）と電力供給（ワット）を一体的に最適化する「ワット・ビット連携」の社会実装を目指している。今回の覚書は、その構想にEmerald AIの電力制御技術を組み合わせる検討と位置づけられる。</p><h2>電力制御AIの仕組み。何を、どう調整するのか</h2><p>仕組みの核は、AI処理の「いつ実行するか」と「どこで実行するか」を、電力需給に合わせて柔軟に変えることだ。</p><p>AIの計算処理には、すぐに結果が必要なものと、数時間遅れても問題ないものがある。例えば利用者への応答が求められる推論処理は待たせられないが、モデルの学習や大量データの分析のようなバッチ処理は、実行タイミングをずらす余地がある。</p><p>電力需給が逼迫する時間帯には優先度の低い処理を遅らせたり、電力に余裕のある拠点へ移したりする。逆に再生可能エネルギーの発電が多い時間帯には処理を前倒しする。データセンター全体の消費電力を、系統の状況に合わせて上げ下げできるようにするわけだ。</p><p>この考え方自体は、海外では実証が進んでいる。Emerald AIは2025年5月、米アリゾナ州フェニックスの商用データセンターで、256基のGPUクラスターを使った実証を行ったと発表している。電力需要のピーク時にクラスターの消費電力を25%削減し、それを3時間維持しながら、AI処理のサービス品質の条件を守ったという結果だ。</p><p>また2025年12月には、英国ロンドンのデータセンターで96基のGPUを使った5日間の実証も行われた。200回以上の模擬的な系統イベントすべてで要求された電力調整を達成し、1分未満で最大40%の需要削減も確認されたと、送電事業者National Gridなどが発表している。</p><p>ただし、これらはいずれも限られた規模のクラスターでの実証であり、商用データセンター全体での運用実績とは別物だ。実証で示された削減率が、そのまま大規模施設や日本市場でも再現できるとは限らない。</p><p>類似の取り組みは他にもある。Googleは、電力の炭素排出が少ない時間帯や地域へ急がない計算処理を移す運用や、電力会社と連携して需給逼迫時にAI処理を調整する契約を進めていると報じられている。工場などが電力使用を一時的に減らして系統を助ける「デマンドレスポンス」を、データセンターに当てはめた形だ。</p><h2>関連する6分野と企業分析</h2><p>ここからは編集部の整理だ。電力制御AIというテーマに関連する分野と企業を挙げるが、特定銘柄の推奨ではない。直近決算で確認できた範囲で、業績に反映されているかどうかを分けて見る。</p><h3>1. データセンター運用・電力制御：NTT、KDDI</h3><p>今回の覚書の当事者であるNTTドコモビジネスを傘下に持つNTTは、2026年4〜9月期に営業収益が前年同期比8.7%増と過去最高を更新した一方、営業利益は12.2%減だった。前年同期に計上したデータセンター譲渡益の反動が主因で、本業の収益力とは切り分けて見る必要がある。NTTグループは国内160拠点以上のデータセンターを持ち、IT電力容量を現在の約300MWから2033年度に約1GWへ拡大する計画と報じられている。</p><p>KDDIはデータセンター事業の売上高が2026年4〜9月期に前年同期比18.2%増と好調だが、全社では通信事業などの比重が大きく、電力制御テーマ単独で業績が決まる構造ではない。</p><p>この分野の監視ポイントは、覚書が実証、さらには商用サービスへ進むかどうかだ。現時点では検討段階であり、売上への反映時期や規模は発表されていない。</p><h3>2. 電力設備・送配電：日立製作所、富士電機</h3><p>日立製作所のエナジー事業は受注高が前年同期比66%増、受注残は10.5兆円に達する。欧州の大型送電案件とデータセンター関連需要が寄与したとされる。富士電機はデータセンター向け受変電設備やUPSが中心で、関連受注は前年比約2倍規模になる見通しと会社が説明している。</p><p>電力制御AIが広がっても、受変電設備や送配電機器そのものが不要になるわけではない。むしろ、電力の柔軟な運用には計測や制御の設備も必要になる。ただし両社とも海外需要の比重が大きく、日本の政策や今回の覚書だけで業績が決まるわけではない。変圧器工場の稼働まで3〜4年かかるという生産能力増強の速度も、引き続きボトルネックだ。</p><h3>3. 蓄電池・エネルギーマネジメント：GSユアサ、パワーエックス</h3><p>電力の需給調整では、計算処理の調整と並んで蓄電池も重要な手段だ。GSユアサは定置用リチウムイオン電池に総事業費703億円を投じ、2028年10月から年産2GWhの体制を目指すと報じられている。2027年3月期上期の産業電池電源部門は増収だった一方、営業利益は減少した。</p><p>系統用蓄電池を手がけるパワーエックスは、2026年12月期第3四半期累計で売上高が前年同期比126.2%増と大きく伸びたが、営業損失が続いている。成長局面の企業であり、黒字化の時期と資金調達が監視ポイントになる。</p><p>蓄電池はデータセンター内の非常用電源と、系統につないで市場で運用する系統用とで収益の出方が異なる。電力制御AIと競合する面も、組み合わせて使う面もある。</p><h3>4. AI半導体・サーバー：ルネサス、ソシオネクスト</h3><p>ルネサスエレクトロニクスは産業・インフラ・IoT向け売上が前年同期比41.1%増で、データセンター向け需要増が主因の一つとされる。ソシオネクストはデータセンター向けカスタムチップ需要と関連が強いが、顧客・案件依存度が高く業績が振れやすい。</p><p>電力制御AIは、GPUサーバーの稼働の仕方そのものを変える技術だ。処理を遅らせる・移す運用が広がれば、必要な計算資源の見積もり方も変わる可能性がある。ただし現時点では、半導体需要への影響を定量的に示す材料は確認できない。</p><h3>5. 空調・冷却設備：ダイキン工業、荏原製作所</h3><p>ダイキン工業は北米のデータセンター向け大型空調が大きく伸び、2030年度に北米データセンター冷却事業の売上高3,000億円以上を目指す計画だ。荏原製作所はデータセンター冷却向けポンプ・冷凍機の引き合い拡大を説明しているが、単独の寄与は開示上切り分けられない。</p><p>計算処理の負荷が時間帯で変動するようになれば、冷却設備にも負荷変動への追随が求められる。ただし足元の業績は北米需要が牽引しており、日本の電力制御の動向と直結しているわけではない。</p><h3>6. 再生可能エネルギー・電力需給調整：テスホールディングス、グリーンエナジー＆カンパニー</h3><p>再生可能エネルギーの発電量は天候で変動するため、余った電力をどう使うかが課題になる。電力制御AIで計算処理を再エネの多い時間帯・地域へ寄せられれば、出力制御で捨てられていた電力の活用にもつながる可能性がある。これは将来の可能性の話であり、今回の覚書で具体的な連携が発表されたわけではない。</p><p>関連企業では、再エネ設備や蓄電システムの設計・施工を手がけるテスホールディングスや、系統用蓄電所の開発を進めるグリーンエナジー＆カンパニーなどが挙げられる。いずれも案件の進捗や市場価格の変動で業績が左右されやすく、需給調整市場の単価変動が運用収益の前提を変えるリスクも指摘されている。</p><h2>期待できることと現実的な課題</h2><p>電力制御AIに期待できるのは、発電・送電設備の増強を待たずに、既存の電力系統の中でAI計算需要を受け止める余地を広げることだ。系統接続の迅速化や、再エネ電力の有効活用にもつながる可能性がある。</p><p>一方で、課題もはっきりしている。</p><ul><li>今回の発表は覚書であり、実証の時期・規模・商用化の見通しは未発表</li><li>海外実証は限られたGPUクラスター規模で、大規模施設での再現性は未確認</li><li>遅らせられる処理の割合は用途によって異なり、推論中心の施設では柔軟性が小さい可能性がある</li><li>電力会社との契約形態や、需給調整への対価の仕組みが日本でどう整備されるか</li><li>データセンター事業者にとって、処理を調整する経済的な動機が十分かどうか</li></ul><p>特に最後の点は重要だ。技術的に可能でも、電気料金や調整市場からの収入といった動機がなければ、事業者が運用を変える理由は弱い。制度と価格の設計が普及を左右する。</p><h2>今後の注目ポイント</h2><ul><li>NTTドコモビジネスとEmerald AIの検討が、国内実証へ進むかどうか</li><li>実証が行われる場合、その規模と、削減できた電力・維持できたサービス品質の実測値</li><li>ワット・ビット連携やAIOWNとの具体的な接続</li><li>政府の電力インフラ確保策の中で、需要側の柔軟性がどう位置づけられるか</li><li>関連企業の決算で、電力制御・需給調整関連の売上や受注が開示されるかどうか</li></ul><h2>レベワンの視点</h2><p>前回の記事で整理した通り、政府はデータセンター容量と電力インフラの確保目標を掲げている。今回の覚書は、その「供給を増やす」動きに対して、「需要側を柔軟にする」というもう一つの解法を示すものだ。</p><p>発電所だけが答えではない。計算処理の時間と場所を調整できれば、データセンターは電力系統の重い負担から、調整役へと位置づけを変える可能性がある。</p><p>ただし現時点では、覚書の締結と海外実証の結果が確認できる段階だ。日本での実証や商用化、関連企業の業績への反映はこれからの話である。</p><p>Level1の凄腕の投資スタンスは「まずは買わずに監視する」。</p><p>発表の見出しだけで飛びつくのではなく、実証の進捗、制度の整備、企業の決算や受注を確認しながら、実際に仕事と利益が生まれる場所を探していきたい。</p><div class="src"><b>出典・参考情報</b><ul><li><a href="https://www.ntt.com/about-us/press-releases/news/article/2026/1208.html" target="_blank" rel="noopener noreferrer">NTTドコモビジネス「Emerald AIとNTTドコモビジネス、AI時代のデータセンターにおける電力利用の最適化に向けた検討に関する覚書を締結」（2026年12月8日）</a></li><li><a href="https://www.emeraldai.co/blog/emerald-ai-ntt-advance-power-flexible-ai-infrastructure" target="_blank" rel="noopener noreferrer">Emerald AI「Emerald AI and NTT DOCOMO BUSINESS Collaborate to Advance Power-Flexible AI Infrastructure」</a></li><li><a href="https://japan.zdnet.com/article/35256017/" target="_blank" rel="noopener noreferrer">ZDNET Japan「Emerald AIとNTTドコモビジネス、AIデータセンターの電力最適化で連携」（2026年12月）</a></li><li><a href="https://arxiv.org/html/2507.00909v1" target="_blank" rel="noopener noreferrer">Emerald AIほか「Turning AI Data Centers into Grid-Interactive Assets: Results from a Field Demonstration in Phoenix, Arizona」（arXiv）</a></li><li><a href="https://www.nationalgrid.com/uk-first-trial-ai-grid-technology-successfully-demonstrates-ability-data-centres-adjust-power-needs" target="_blank" rel="noopener noreferrer">National Grid「UK-first trial of AI Grid Technology Successfully Demonstrates the Ability of Data Centres to Adjust Power Needs」</a></li><li><a href="https://www.nvidia.com/en-us/case-studies/emerald-ai/" target="_blank" rel="noopener noreferrer">NVIDIA「How Emerald AI Makes AI Factories Power-Flexible」</a></li></ul></div><div class="src dis"><b>免責事項</b><br>※本記事は公開情報をもとにした情報整理・分析であり、特定銘柄の売買を推奨するものではありません。覚書・実証段階の取り組みであり、将来の商用化や業績への反映を保証するものではありません。</div><h2 class="sec">関連記事</h2><div class="grid"><a class="card" href="/articles/ai-robot-350k/"><div class="th" style="--h:225"></div><div class="cb"><span class="tag">企業・市場分析</span><h3>AIロボット35万台時代へ。日本の次の成長市場はロボットを支える「電力・半導体・設備」か</h3><p>政府が2030年にAIロボット35万台導入という目標を提示した。注目したいのはロボット本体だけでなく、それを支える電力・半導体・設備だ。</p><time datetime="2026-12-09">2026-12-09</time></div></a><a class="card" href="/articles/datacenter-power-policy/"><div class="th" style="--h:225"></div><div class="cb"><span class="tag">企業・市場分析</span><h3>AIの次の争奪戦は電力。日本政府がデータセンターの立地政策を動かし始めた</h3><p>AIデータセンターの拡大を支えるため、日本政府が電力を確保しやすい地域への立地誘導を打ち出した。</p><time datetime="2026-12-04">2026-12-04</time></div></a><a class="card" href="/articles/donut-gamma-chip/"><div class="th" style="--h:210"></div><div class="cb"><span class="tag">AI・テクノロジー</span><h3>ロボットの頭脳を、クラウドから機体の中へ。ドーナッツロボティクスの「donut Gamma chip」が示すオンデバイスAI</h3><p>ロボットが通信に頼らず自分で考えて動くための推論チップ試作品が発表された。数字の読み方には注意も必要だ。</p><time datetime="2026-12-08">2026-12-08</time></div></a></div></article></div></main><footer><div class="w"><nav><a href="/about/">サイトについて</a><a href="/categories/">カテゴリー</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/disclosure/">広告・アフィリエイト表記</a></nav>
+<p>当サイトの情報は情報提供を目的としたもので、特定の金融商品の購入を勧めるものではありません。投資の判断はご自身の責任でお願いします。</p><p>© 2026 Level1の凄腕 編集部</p></div></footer><script>document.getElementById("bg").onclick=function(){var o=document.getElementById("nv").classList.toggle("open");this.setAttribute("aria-expanded",o)}</script></body></html>
